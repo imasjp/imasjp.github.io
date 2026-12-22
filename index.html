@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IMAS Japan 2027</title>
-<meta name="claude:search" content="Donation page for a school project (IMAS) supporting a food bank in Japan. Shows the total raised, the amount per student and a Tikkie button for Aditya, Maximus and Kai, with an English/Dutch switch. Pink and dark green poster look with three illustrated Japanese rice bags. Also: fundraiser, donatiepagina, inzamelingsactie.">
+<meta name="claude:search" content="Donation page for a school project (IMAS) supporting a food bank in Japan. Shows the total raised, the amount per student and a donate button for Aditya, Maximus and Kai, with an English/Dutch switch. Pink and dark green poster look with three illustrated Japanese rice bags. Also: fundraiser, donatiepagina, inzamelingsactie.">
 
 <script>
 /* ============================================================
    THE ONLY PART YOU NEED TO EDIT
 
-   link:    paste the Tikkie link between the quotes.
-            Left empty, the button says "Tikkie coming soon".
+   link:    paste the payment link between the quotes
+            (ING, Tikkie, any bank: it must start with https://).
+            Left empty, the button says "Link coming soon".
    raised:  what that person has received so far, in euros.
             Use a dot for cents: 12.50
    The total on the page is added up from these three amounts.
@@ -19,7 +20,7 @@
 const TEAM = [
   { name: "Aditya",  link: "", raised: 0 },
   { name: "Maximus", link: "", raised: 0 },
-  { name: "Kai",     link: "", raised: 0 },
+  { name: "Kai",     link: "https://www.ing.nl/payreq/m/hXj89kWKiOvC81CpdtIBksnHnV25hGpt", raised: 0 },
 ];
 const UPDATED = "2026-12-22";   // year-month-day of your last update
 </script>
@@ -122,19 +123,19 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between
   </main>
 </div>
 
-<section class="give" aria-label="Tikkie"><div class="w row" id="give"></div></section>
+<section class="give" aria-label="Donate"><div class="w row" id="give"></div></section>
 
 <section class="about"><div class="w">
   <div>
     <h2 data-t="h2">What your money is for</h2>
     <p data-t="a1">IMAS stands for <i lang="nl">internationale maatschappelijke stage</i>: community work abroad, organised through school. Ours is helping out at a food bank in Japan.</p>
-    <p data-t="a2">We each have our own Tikkie, so give through whoever you know. It all ends up at the same food bank.</p>
+    <p data-t="a2">We each have our own payment link, so give through whoever you know. You choose the amount and pay through your own Dutch bank. It all ends up at the same food bank.</p>
   </div>
   <dl>
     <div><dt data-t="k1">Who</dt><dd><b>Aditya, Maximus, Kai</b></dd></div>
     <div><dt data-t="k2">Where</dt><dd><b data-t="v2">A food bank in Japan</b></dd></div>
     <div><dt data-t="k3">When</dt><dd><b data-t="v3">A week before the May break, 2027</b></dd></div>
-    <div><dt data-t="k4">Amounts</dt><dd><b id="upd"></b><span data-t="v4">Tikkie doesn't update this page for us. We type the amounts in ourselves, so a new donation can take a little while to show up.</span></dd></div>
+    <div><dt data-t="k4">Amounts</dt><dd><b id="upd"></b><span data-t="v4">The bank doesn't update this page for us. We type the amounts in ourselves, so a new donation can take a little while to show up.</span></dd></div>
   </dl>
 </div></section>
 
@@ -148,15 +149,15 @@ const NL = {
   total: "opgehaald door ons drieën samen",
   h2: "Waar je geld voor is",
   a1: "IMAS staat voor internationale maatschappelijke stage: vrijwilligerswerk in het buitenland, georganiseerd via school. Wij gaan meehelpen bij een voedselbank in Japan.",
-  a2: "We hebben alle drie een eigen Tikkie, dus geef via degene die je kent. Alles komt bij dezelfde voedselbank terecht.",
+  a2: "We hebben alle drie een eigen betaallink, dus geef via degene die je kent. Je kiest zelf het bedrag en betaalt via je eigen Nederlandse bank. Alles komt bij dezelfde voedselbank terecht.",
   k1: "Wie", k2: "Waar", k3: "Wanneer", k4: "Bedragen",
   v2: "Een voedselbank in Japan", v3: "Een week voor de meivakantie, 2027",
-  v4: "Tikkie werkt deze pagina niet automatisch bij. We vullen de bedragen zelf in, dus het kan even duren voordat je donatie erbij staat.",
+  v4: "De bank werkt deze pagina niet automatisch bij. We vullen de bedragen zelf in, dus het kan even duren voordat je donatie erbij staat.",
   f1: "Bedankt voor je hulp."
 };
 const UI = {
-  en: { loc: "en-GB", raised: "raised", give: n => `Give through ${n}'s Tikkie`, soon: "Tikkie coming soon", upd: "Last updated " },
-  nl: { loc: "nl-NL", raised: "opgehaald", give: n => `Geef via de Tikkie van ${n}`, soon: "Tikkie volgt binnenkort", upd: "Bijgewerkt op " }
+  en: { loc: "en-GB", raised: "raised", give: n => `Give through ${n}`, soon: "Link coming soon", upd: "Last updated " },
+  nl: { loc: "nl-NL", raised: "opgehaald", give: n => `Geef via ${n}`, soon: "Link volgt binnenkort", upd: "Bijgewerkt op " }
 };
 const $ = i => document.getElementById(i);
 const texts = [...document.querySelectorAll("[data-t]")];
