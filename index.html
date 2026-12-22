@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMAS Japan 2027</title>
+<meta name="claude:search" content="Donation page for a school project (IMAS) supporting a food bank in Japan. Shows the total raised, the amount per student and a Tikkie button for Aditya, Maximus and Kai, with an English/Dutch switch. Pink and dark green poster look with three illustrated Japanese rice bags. Also: fundraiser, donatiepagina, inzamelingsactie.">
+
+<script>
+/* ============================================================
+   THE ONLY PART YOU NEED TO EDIT
+
+   link:    paste the Tikkie link between the quotes.
+            Left empty, the button says "Tikkie coming soon".
+   raised:  what that person has received so far, in euros.
+            Use a dot for cents: 12.50
+   The total on the page is added up from these three amounts.
+   ============================================================ */
+const TEAM = [
+  { name: "Aditya",  link: "", raised: 0 },
+  { name: "Maximus", link: "", raised: 0 },
+  { name: "Kai",     link: "", raised: 0 },
+];
+const UPDATED = "2026-12-22";   // year-month-day of your last update
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ume:#f6aaa2;--ume-deep:#e88f88;--nori:#12382e;--rice:#fffdfa;--red:#c9243a;--ink:#14261f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nori);color:var(--ink);font:500 17px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sum,.amt,.mark{font-family:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
+p{margin:0}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* top */
+.top{background:var(--ume)}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.mark{font-size:17px}
+.lang{display:flex;background:var(--rice);border-radius:8px;padding:3px}
+.lang button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border:0;border-radius:6px;background:none;color:var(--ink);font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+.lang svg{width:24px;height:16px;border-radius:2px;display:block;box-shadow:0 0 0 1px #14261f26}
+.lang [aria-pressed=false] svg{opacity:.55}
+.lang [aria-pressed=false]:hover{background:#14261f12}
+.lang [aria-pressed=true]{background:var(--nori);color:var(--rice)}
+
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(20px,3vw,44px) clamp(28px,3.4vw,48px)}
+h1{font-size:clamp(32px,4.1vw,50px);text-wrap:balance}
+.intro p{max-width:54ch;margin-top:18px}
+.total{text-align:right}
+.sum{display:block;font-size:var(--fit,clamp(76px,13vw,168px));line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.total span{display:block;font-weight:700;margin-top:12px}
+
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px)}
+.bags svg{display:block;width:min(100%,290px);margin-inline:auto;overflow:visible}
+
+/* give */
+.give{background:var(--nori);color:var(--rice);padding-block:26px clamp(44px,5vw,72px)}
+.give :focus-visible{outline-color:var(--ume)}
+.p{display:grid;justify-items:center;text-align:center;gap:4px}
+.p h2{font-size:24px}
+.amt{font-size:20px;color:var(--ume);margin-bottom:12px}
+.amt small{font:500 16px "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--rice)}
+.btn{display:grid;place-items:center;text-align:center;width:min(100%,270px);min-height:52px;padding:8px 16px;border-radius:6px;background:var(--rice);color:var(--ink);font-weight:700;line-height:1.25;text-decoration:none}
+a.btn:hover{background:var(--ume)}
+.btn.off{background:none;color:var(--rice);box-shadow:inset 0 0 0 1.5px #fffdfa73}
+
+/* about */
+.about{background:var(--rice);padding-block:clamp(48px,7vw,96px)}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px 72px}
+.about h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance}
+.about p{max-width:52ch;margin-top:18px}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding-block:18px;border-bottom:1px solid #14261f33}
+dt{color:var(--red);font-weight:700}
+dd{margin:0}
+dd b{display:block;font-weight:700;font-size:20px;line-height:1.35}
+
+footer{color:var(--rice);padding-block:28px}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:15px}
+
+@media(max-width:720px){
+  .intro,.about .w{grid-template-columns:minmax(0,1fr)}
+  .mark{font-size:14px;white-space:nowrap}
+  .total{text-align:left}
+  .give .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .p{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);justify-items:start;text-align:left;align-items:center;gap:0 14px;padding-block:16px;border-bottom:1px solid #fffdfa33}
+  .p:last-child{border:0}
+  .p h2{font-size:20px;align-self:end}
+  .amt{margin:0;font-size:18px;align-self:start}
+  .btn{grid-column:2;grid-row:1/3;width:100%}
+  .give{padding-block:10px 28px}
+  dl div{grid-template-columns:5.5em minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header class="w">
+    <span class="mark">IMAS Japan 2027</span>
+    <div class="lang" role="group" aria-label="Language / Taal">
+      <button id="lang-en" type="button" data-lang="en" aria-pressed="true" title="English">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path clip-path="url(#uk)" stroke="#c8102e" stroke-width="5.4" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13.4" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>ENG</button>
+      <button id="lang-nl" type="button" data-lang="nl" aria-pressed="false" title="Nederlands">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#ae1c28" d="M0 0h60v13.33H0z"/><path fill="#21468b" d="M0 26.67h60V40H0z"/></svg>NL</button>
+    </div>
+  </header>
+
+  <main class="w">
+    <div class="intro">
+      <div>
+        <h1 data-t="h1">Help us support a food bank in Japan</h1>
+        <p data-t="intro">We're Aditya, Maximus and Kai. In 2027 we're going to Japan to help out at a food bank for IMAS, a project at our school. Until then we're raising money, and everything you give goes to the food bank.</p>
+      </div>
+      <div class="total"><strong class="sum" id="sum">€0</strong><span data-t="total">raised by the three of us together</span></div>
+    </div>
+    <div class="row bags" id="bags" aria-hidden="true"></div>
+  </main>
+</div>
+
+<section class="give" aria-label="Tikkie"><div class="w row" id="give"></div></section>
+
+<section class="about"><div class="w">
+  <div>
+    <h2 data-t="h2">What your money is for</h2>
+    <p data-t="a1">IMAS stands for <i lang="nl">internationale maatschappelijke stage</i>: community work abroad, organised through school. Ours is helping out at a food bank in Japan.</p>
+    <p data-t="a2">We each have our own Tikkie, so give through whoever you know. It all ends up at the same food bank.</p>
+  </div>
+  <dl>
+    <div><dt data-t="k1">Who</dt><dd><b>Aditya, Maximus, Kai</b></dd></div>
+    <div><dt data-t="k2">Where</dt><dd><b data-t="v2">A food bank in Japan</b></dd></div>
+    <div><dt data-t="k3">When</dt><dd><b data-t="v3">A week before the May break, 2027</b></dd></div>
+    <div><dt data-t="k4">Amounts</dt><dd><b id="upd"></b><span data-t="v4">Tikkie doesn't update this page for us. We type the amounts in ourselves, so a new donation can take a little while to show up.</span></dd></div>
+  </dl>
+</div></section>
+
+<footer><div class="w"><span data-t="f1">Thank you for helping.</span><span lang="ja">ありがとうございます</span></div></footer>
+
+<script>
+{
+const NL = {
+  h1: "Steun met ons een voedselbank in Japan",
+  intro: "Wij zijn Aditya, Maximus en Kai. In 2027 gaan we voor IMAS, een project van onze school, naar Japan om te helpen bij een voedselbank. Tot die tijd zamelen we geld in, en alles wat je geeft gaat naar de voedselbank.",
+  total: "opgehaald door ons drieën samen",
+  h2: "Waar je geld voor is",
+  a1: "IMAS staat voor internationale maatschappelijke stage: vrijwilligerswerk in het buitenland, georganiseerd via school. Wij gaan meehelpen bij een voedselbank in Japan.",
+  a2: "We hebben alle drie een eigen Tikkie, dus geef via degene die je kent. Alles komt bij dezelfde voedselbank terecht.",
+  k1: "Wie", k2: "Waar", k3: "Wanneer", k4: "Bedragen",
+  v2: "Een voedselbank in Japan", v3: "Een week voor de meivakantie, 2027",
+  v4: "Tikkie werkt deze pagina niet automatisch bij. We vullen de bedragen zelf in, dus het kan even duren voordat je donatie erbij staat.",
+  f1: "Bedankt voor je hulp."
+};
+const UI = {
+  en: { loc: "en-GB", raised: "raised", give: n => `Give through ${n}'s Tikkie`, soon: "Tikkie coming soon", upd: "Last updated " },
+  nl: { loc: "nl-NL", raised: "opgehaald", give: n => `Geef via de Tikkie van ${n}`, soon: "Tikkie volgt binnenkort", upd: "Bijgewerkt op " }
+};
+const $ = i => document.getElementById(i);
+const texts = [...document.querySelectorAll("[data-t]")];
+const EN = Object.fromEntries(texts.map(e => [e.dataset.t, e.innerHTML]));
+const cents = TEAM.map(p => Math.round((Number(p.raised) || 0) * 100));
+
+const euro = (c, loc) => (c / 100).toLocaleString(loc, { style: "currency", currency: "EUR", minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }).replace(/\s/g, "");
+
+/* three rice bags, one per person */
+const D = 'font-family="Dela Gothic One,Hiragino Sans,sans-serif" text-anchor="middle"';
+/* one drooping stalk along a curve from (120,226): control point, end point */
+const stalk = (cx, cy, ex, ey) => {
+  let g = "";
+  for (let i = 0; i <= 8; i++) {
+    const t = .5 + i / 16, u = 1 - t;
+    const x = u * u * 120 + 2 * u * t * cx + t * t * ex, y = u * u * 226 + 2 * u * t * cy + t * t * ey;
+    const a = Math.atan2(2 * u * (cy - 226) + 2 * t * (ey - cy), 2 * u * (cx - 120) + 2 * t * (ex - cx)) * 180 / Math.PI;
+    for (const k of i === 8 ? [0] : [-1, 1]) g += `<ellipse cx="7" cy="${k * 4.5}" rx="8.5" ry="3.9" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + k * 20).toFixed(0)})"/>`;
+  }
+  return `<path d="M120 226Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#1d7a4a" stroke-width="3.5"/><g fill="#1d7a4a" stroke="#fffdfa" stroke-width="1.2">${g}</g>`;
+};
+const rice = `<path fill="#1d7a4a" d="M117 228Q100 176 48 176Q92 190 117 228ZM123 228Q140 176 192 176Q148 190 123 228Z"/>` + stalk(94, 34, 42, 142) + stalk(146, 34, 198, 142) + stalk(112, 30, 88, 138) + stalk(128, 30, 152, 138);
+let waves = "";
+for (let r = 0; r < 4; r++) for (let c = -1; c < 7; c++) {
+  const x = c * 44 + (r % 2 ? 22 : 0), y = 224 + r * 20;
+  waves += [22, 15, 8].map((q, i) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${i % 2 ? "#fffdfa" : "#2448a5"}" stroke="#fffdfa" stroke-width="2"/>`).join("");
+}
+const PRINT = [
+  ["#c9243a", `<circle cx="120" cy="138" r="66" fill="#c9243a"/><text x="120" y="169" font-size="86" fill="#fffdfa" ${D}>米</text><text x="120" y="254" font-size="27" fill="#c9243a" ${D}>アディティヤ</text>`],
+  ["#2448a5", `<path fill="#2448a5" d="M0 64h240v88H0z"/><text x="120" y="132" font-size="66" fill="#fffdfa" ${D}>新米</text><text x="120" y="189" font-size="27" fill="#2448a5" ${D}>マキシマス</text>${waves}`],
+  ["#1d7a4a", `${rice}<text x="120" y="277" font-size="48" fill="#1d7a4a" ${D}>カイ</text>`]
+];
+const BODY = "M34 42Q120 35 206 42C212 84 227 132 227 204C227 254 223 282 212 296Q120 302 28 296C17 282 13 254 13 204C13 132 28 84 34 42Z";
+const SEAL = "M29 14Q120 9 211 14L206 43Q120 36 34 43Z";
+$("bags").innerHTML = PRINT.map(([col, art], i) => `<svg viewBox="0 0 240 298">
+  <clipPath id="b${i}"><path d="${BODY}"/></clipPath>
+  <path d="M60 298 L86 34 Q168 28 236 38 C242 90 262 150 260 298Z" fill="#e88f88"/>
+  <path d="${BODY}" fill="#fffdfa"/>
+  <g clip-path="url(#b${i})">${art}
+    <path d="M196 30C206 120 204 220 168 310H250V30Z" fill="#12382e" opacity=".15"/>
+    <path d="M44 44Q62 66 56 100M78 42Q84 58 80 76M160 42Q154 62 162 86M194 46Q180 70 190 104M24 262Q52 268 66 288M214 258Q190 268 178 290" fill="none" stroke="#12382e" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M38 60C30 104 21 150 21 204" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="${SEAL}" fill="${col}"/>
+  <path d="M46 20 48 36M62 19 63 35M78 18 79 34M94 18 94 34M110 18V33M126 18V33M142 18 142 34M158 18 157 34M174 19 173 35M190 20 188 36" stroke="#fffdfa" stroke-opacity=".5" stroke-width="2.5"/>
+</svg>`).join("");
+
+/* people */
+const cards = TEAM.map(p => {
+  const d = document.createElement("div"); d.className = "p";
+  const h = document.createElement("h2"); h.textContent = p.name;
+  const a = document.createElement("p"); a.className = "amt";
+  const live = /^https:\/\//.test(p.link.trim());
+  const b = document.createElement(live ? "a" : "span");
+  b.className = live ? "btn" : "btn off";
+  if (live) { b.href = p.link.trim(); b.target = "_blank"; b.rel = "noopener"; }
+  d.append(h, a, b); $("give").append(d);
+  return { a, b, live };
+});
+
+const show = lang => {
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  for (const e of texts) e.innerHTML = lang === "nl" ? NL[e.dataset.t] : EN[e.dataset.t];
+  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
+  const s = euro(cents.reduce((x, y) => x + y, 0), u.loc);
+  $("sum").textContent = s;
+  /* longer totals get smaller figures so they never overflow */
+  $("sum").style.setProperty("--fit", s.length > 7 ? "clamp(44px,7vw,84px)" : s.length > 4 ? "clamp(60px,9.5vw,116px)" : "clamp(76px,13vw,168px)");
+  cards.forEach((c, i) => {
+    c.a.textContent = euro(cents[i], u.loc) + " ";
+    const m = document.createElement("small"); m.textContent = u.raised; c.a.append(m);
+    c.b.textContent = c.live ? u.give(TEAM[i].name) : u.soon;
+  });
+  const [y, m, d] = UPDATED.split("-").map(Number);
+  $("upd").textContent = u.upd + new Date(y, m - 1, d).toLocaleDateString(u.loc, { day: "numeric", month: "long", year: "numeric" });
+};
+for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => {
+  show(b.dataset.lang);
+  try { localStorage.setItem("lang", b.dataset.lang); } catch {}
+});
+let saved = "en";
+try { saved = localStorage.getItem("lang") === "nl" ? "nl" : "en"; } catch {}
+show(saved);
+}
+</script>
+</body>
+</html>
