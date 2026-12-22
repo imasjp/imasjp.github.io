@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our plan – IMAS Japan 2027</title>
+<meta name="claude:search" content="What three students will do for a food bank in Japan, and figures and articles about poverty in Japan. Poverty rates are drawn as rows of full and empty rice bowls. English and Dutch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <header class="w">
+    <span class="mark">IMAS Japan 2027</span>
+    <nav class="menu" aria-label="Menu"><a href="./" data-t="m1">Donate</a><a href="plan.html" aria-current=page data-t="m2">Our plan</a><a href="thanks.html" data-t="m3">Thank you</a></nav>
+    <div class="lang" role="group" aria-label="Language / Taal">
+      <button id="lang-en" type="button" data-lang="en" aria-pressed="true" title="English">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path clip-path="url(#uk)" stroke="#c8102e" stroke-width="5.4" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13.4" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>ENG</button>
+      <button id="lang-nl" type="button" data-lang="nl" aria-pressed="false" title="Nederlands">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#ae1c28" d="M0 0h60v13.33H0z"/><path fill="#21468b" d="M0 26.67h60V40H0z"/></svg>NL</button>
+    </div>
+  </header>
+<main class="w">
+    <h1 data-t="h1" style="padding-top:clamp(20px,3vw,44px)">What we're going to do</h1>
+    <p class="lead" data-t="lead">A food bank collects food from companies and households, sorts it and passes it on to people who can't afford enough. For our school project IMAS, we're going to help one in Japan.</p>
+    <ol class="steps">
+      <li><h2 data-t="s1">Until we leave: raise money</h2><p data-t="p1">Aditya, Maximus and Kai each collect donations through their own payment link. The amounts are on the donate page.</p></li>
+      <li><h2 data-t="s2">A week before the May break, 2027: help out</h2><p data-t="p2">We travel to Japan and work at the food bank ourselves. That's the "maatschappelijke stage" (community work) part of IMAS.</p></li>
+      <li><h2 data-t="s3">The result: support that stays</h2><p data-t="p3">Everything the three of us raise goes to that same food bank, so it still helps after we've gone home.</p></li>
+    </ol>
+  </main>
+</div>
+
+<section class="pov" id="poverty"><div class="w">
+  <h2 data-t="h2">Poverty in Japan</h2>
+  <p class="lead" data-t="pl">Japan is one of the richest countries in the world, so most people don't expect this. Every empty bowl stands for someone living in poverty.</p>
+  <div class="stat"><div><h3 data-t="n1">About 1 in 7</h3><p data-t="t1">people in Japan (15.0%)</p></div><div class="bowls" data-bowls="7,1" aria-hidden="true"></div></div>
+  <div class="stat"><div><h3 data-t="n2">1 in 9</h3><p data-t="t2">children (11.0%)</p></div><div class="bowls" data-bowls="9,1" aria-hidden="true"></div></div>
+  <div class="stat"><div><h3 data-t="n3">Almost half</h3><p data-t="t3">of people in homes with children and only one adult (44.7%)</p></div><div class="bowls" data-bowls="9,4" aria-hidden="true"></div></div>
+  <p class="src" data-t="src">Poverty here means relative poverty: living on less than half of the typical (median) income. In Japan that was ¥1.38 million a year for one person. Source: <a href="https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/14.pdf" target="_blank" rel="noopener">Japanese health ministry, 2025 survey</a> (in Japanese), based on incomes in 2024.</p>
+</div></section>
+
+<section class="about"><div class="w plain">
+  <h2 data-t="h3">Why that's a problem</h2>
+  <div class="why">
+    <div><h3 data-t="w1">Children eat less</h3><p data-t="q1">Save the Children polled about 7,850 low-income families in Japan in 2025. More than 90% struggled to pay for their children's food because of rising prices. Half said their children didn't get enough to eat during the school holidays.</p></div>
+    <div><h3 data-t="w2">Food banks get squeezed</h3><p data-t="q2">In May 2025, rice cost about twice as much as a year earlier. Food banks had trouble getting enough rice and other food, because higher prices also meant fewer donations.</p></div>
+    <div><h3 data-t="w3">Many people don't ask for help</h3><p data-t="q3">Researchers point to shame as an important reason why few people who could get welfare in Japan actually apply. That also makes poverty there easy to miss.</p></div>
+  </div>
+  <h2 data-t="h4" style="margin-top:clamp(48px,6vw,80px)">Read more</h2>
+  <ul class="read" id="read"></ul>
+  <p><a class="btn" href="./"><span data-t="cta">Help us help them</span></a></p>
+</div></section>
+<footer><div class="w"><span data-t="f1">Thank you for helping.</span><span lang="ja">ありがとうございます</span></div></footer>
+
+<script src="lang.js"></script>
+<script>
+{
+/* articles: [link, English description, Dutch description, publisher and date] */
+const READ = [
+  ["https://www.savethechildren.net/news/japan-more-90-disadvantaged-families-struggling-feed-their-children-save-children-poll", "More than 90% of low-income families struggle to feed their children", "Ruim 90% van de gezinnen met een laag inkomen heeft moeite hun kinderen te voeden", "Save the Children, 2025"],
+  ["https://www.japantimes.co.jp/news/2025/07/18/japan/politics/food-poverty-issues-upper-house-poll/", "Rice shortage hits food bank donations", "Rijsttekort raakt donaties aan voedselbanken", "The Japan Times, 2025"],
+  ["https://www.nippon.com/en/japan-topics/c12301/", "A look inside Food Bank Kanagawa", "Een kijkje bij Food Bank Kanagawa", "Nippon.com"],
+  ["https://www.nippon.com/en/articles/-/57974", "Record number of children's cafeterias: over 13,800 places with free or cheap meals", "Recordaantal kindereetcafés: ruim 13.800 plekken met gratis of goedkope maaltijden", "Nippon.com, 2026"],
+  ["https://www.maff.go.jp/j/wpaper/w_maff/r7/attach/pdf/index-1.pdf", "Why rice became so expensive (government report)", "Waarom rijst zo duur werd (overheidsrapport)", "Japanese agriculture ministry"],
+  ["https://www.jil.go.jp/english/JLR/documents/2008/JLR20_sekine.pdf", "The rise of poverty in Japan and the working poor (research paper)", "De opkomst van armoede in Japan en de werkende armen (onderzoek)", "Japan Labor Review, 2008"],
+];
+const NL = {
+  h1: "Wat we gaan doen",
+  lead: "Een voedselbank zamelt eten in bij bedrijven en huishoudens, sorteert het en geeft het door aan mensen die te weinig geld voor eten hebben. Voor ons schoolproject IMAS gaan we er een in Japan helpen.",
+  s1: "Tot we vertrekken: geld inzamelen", p1: "Aditya, Maximus en Kai zamelen elk geld in via hun eigen betaallink. De bedragen staan op de donatiepagina.",
+  s2: "Een week voor de meivakantie, 2027: meehelpen", p2: "We reizen naar Japan en werken zelf mee bij de voedselbank. Dat is het maatschappelijke deel van IMAS.",
+  s3: "Het resultaat: hulp die blijft", p3: "Alles wat we met z'n drieën ophalen gaat naar diezelfde voedselbank. Zo helpt het ook nog als wij weer thuis zijn.",
+  h2: "Armoede in Japan",
+  pl: "Japan is een van de rijkste landen ter wereld, dus de meeste mensen verwachten dit niet. Elke lege kom staat voor iemand die in armoede leeft.",
+  n1: "Ongeveer 1 op 7", t1: "mensen in Japan (15,0%)",
+  n2: "1 op 9", t2: "kinderen (11,0%)",
+  n3: "Bijna de helft", t3: "van de mensen in een huishouden met kinderen en maar één volwassene (44,7%)",
+  src: 'Met armoede bedoelen we hier relatieve armoede: leven van minder dan de helft van het doorsnee (mediane) inkomen. In Japan was dat 1,38 miljoen yen per jaar voor één persoon. Bron: <a href="https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/14.pdf" target="_blank" rel="noopener">Japans ministerie van Volksgezondheid, onderzoek 2025</a> (in het Japans), op basis van inkomens uit 2024.',
+  h3: "Waarom dat een probleem is",
+  w1: "Kinderen eten minder", q1: "Save the Children ondervroeg in 2025 zo'n 7.850 gezinnen met een laag inkomen in Japan. Ruim 90% had door de stijgende prijzen moeite om eten voor hun kinderen te betalen. De helft zei dat hun kinderen in de schoolvakanties niet genoeg te eten kregen.",
+  w2: "Voedselbanken komen klem te zitten", q2: "In mei 2025 was rijst ongeveer twee keer zo duur als een jaar eerder. Voedselbanken hadden moeite om genoeg rijst en ander eten te krijgen, omdat er door de hogere prijzen ook minder gedoneerd werd.",
+  w3: "Veel mensen vragen geen hulp", q3: "Onderzoekers noemen schaamte een belangrijke reden waarom weinig mensen die recht hebben op bijstand in Japan die ook aanvragen. Daardoor zie je armoede daar ook makkelijk over het hoofd.",
+  h4: "Meer lezen", cta: "Help ons hen te helpen"
+};
+const bowl = full => `<svg viewBox="0 0 64 50">${full
+  ? '<path d="M9 23C10 9 22 3 32 3S54 9 55 23Z" fill="#fffdfa"/><path d="M4 22H60C60 36 48 45 32 45S4 36 4 22Z" fill="#f6aaa2"/><path d="M5 29Q32 35 59 29L57 34Q32 41 7 34Z" fill="#c9243a"/><path d="M22 44H42L40 49H24Z" fill="#e88f88"/>'
+  : '<path d="M5.5 22.5H58.5C58 35.500 47 43.500 32 43.500S6 35.500 5.500 22.500ZM23 44L24.500 48H39.500L41 44" fill="none" stroke="#fffdfa" stroke-opacity=".75" stroke-width="2.500" stroke-linejoin="round"/>'}</svg>`;
+for (const e of document.querySelectorAll("[data-bowls]")) {
+  const [all, empty] = e.dataset.bowls.split(",").map(Number);
+  e.innerHTML = Array.from({ length: all }, (_, i) => bowl(i < all - empty)).join("");
+}
+languages(NL, lang => {
+  document.getElementById("read").innerHTML = READ.map(([url, en, nl, by]) =>
+    `<li><a href="${url}" target="_blank" rel="noopener">${lang === "nl" ? nl : en}</a><span>${by}</span></li>`).join("");
+});
+}
+</script>
+</body>
+</html>
