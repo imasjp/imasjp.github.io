@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IMAS Japan 2027</title>
-<meta name="claude:search" content="Donation page for a school project (IMAS) supporting a food bank in Japan. Shows the total raised, the amount per student and a donate button for Aditya, Maximus and Kai, with an English/Dutch switch. Pink and dark green poster look with three illustrated Japanese rice bags. Also: fundraiser, donatiepagina, inzamelingsactie.">
+<meta name="claude:search" content="Donation page for a school project (IMAS) supporting a food bank in Japan. Shows the total raised and a donate button for Aditya, Maximus and Kai, with an English/Dutch switch. Pink and dark green poster look with three illustrated Japanese rice bags. Also: fundraiser, donatiepagina, inzamelingsactie.">
 
 <script>
 /* ============================================================
@@ -13,15 +13,15 @@
    link:    paste the payment link between the quotes
             (ING, Tikkie, any bank: it must start with https://).
             Left empty, the button says "Link coming soon".
-   raised:  what that person has received so far, in euros.
+   TOTAL:   what the three of you have raised together, in euros.
             Use a dot for cents: 12.50
-   The total on the page is added up from these three amounts.
    ============================================================ */
 const TEAM = [
-  { name: "Aditya",  link: "https://tikkie.me/pay/g3s001o3ratunsromlgn", raised: 0 },
-  { name: "Maximus", link: "https://tikkie.me/pay/1tg7p3mmovgn3jvb0te9", raised: 0 },
-  { name: "Kai",     link: "https://www.ing.nl/payreq/m/hXj89kWKiOvC81CpdtIBksnHnV25hGpt", raised: 0 },
+  { name: "Aditya",  link: "https://tikkie.me/pay/g3s001o3ratunsromlgn" },
+  { name: "Maximus", link: "https://tikkie.me/pay/1tg7p3mmovgn3jvb0te9" },
+  { name: "Kai",     link: "https://www.ing.nl/payreq/m/hXj89kWKiOvC81CpdtIBksnHnV25hGpt" },
 ];
+const TOTAL = 0;
 const UPDATED = "2026-12-22";   // year-month-day of your last update
 </script>
 
@@ -69,7 +69,7 @@ const UPDATED = "2026-12-22";   // year-month-day of your last update
     <div><dt data-t="k1">Who</dt><dd><b>Aditya, Maximus, Kai</b></dd></div>
     <div><dt data-t="k2">Where</dt><dd><b data-t="v2">A food bank in Japan</b></dd></div>
     <div><dt data-t="k3">When</dt><dd><b data-t="v3">A week before the May break, 2027</b></dd></div>
-    <div><dt data-t="k4">Amounts</dt><dd><b id="upd"></b><span data-t="v4">The bank doesn't update this page for us. We type the amounts in ourselves, so a new donation can take a little while to show up.</span></dd></div>
+    <div><dt data-t="k4">Total</dt><dd><b id="upd"></b><span data-t="v4">The bank doesn't update this page for us. We type the total in ourselves, so a new donation can take a little while to show up.</span></dd></div>
   </dl>
 </div></section>
 
@@ -85,17 +85,17 @@ const NL = {
   h2: "Waar je geld voor is",
   a1: "IMAS staat voor internationale maatschappelijke stage: vrijwilligerswerk in het buitenland, georganiseerd via school. Wij gaan meehelpen bij een voedselbank in Japan.",
   a2: "We hebben alle drie een eigen betaallink, dus geef via degene die je kent. Je kiest zelf het bedrag en betaalt via je eigen Nederlandse bank. Alles komt bij dezelfde voedselbank terecht.",
-  k1: "Wie", k2: "Waar", k3: "Wanneer", k4: "Bedragen",
+  k1: "Wie", k2: "Waar", k3: "Wanneer", k4: "Totaal",
   v2: "Een voedselbank in Japan", v3: "Een week voor de meivakantie, 2027",
-  v4: "De bank werkt deze pagina niet automatisch bij. We vullen de bedragen zelf in, dus het kan even duren voordat je donatie erbij staat.",
+  v4: "De bank werkt deze pagina niet automatisch bij. We vullen het totaal zelf in, dus het kan even duren voordat je donatie erbij staat.",
   more: "Lees ons plan en waarom het nodig is"
 };
 const UI = {
-  en: { loc: "en-GB", raised: "raised", give: n => `Give through ${n}`, soon: "Link coming soon", upd: "Last updated " },
-  nl: { loc: "nl-NL", raised: "opgehaald", give: n => `Geef via ${n}`, soon: "Link volgt binnenkort", upd: "Bijgewerkt op " }
+  en: { loc: "en-GB", give: n => `Give through ${n}`, soon: "Link coming soon", upd: "Last updated " },
+  nl: { loc: "nl-NL", give: n => `Geef via ${n}`, soon: "Link volgt binnenkort", upd: "Bijgewerkt op " }
 };
 const $ = i => document.getElementById(i);
-const cents = TEAM.map(p => Math.round((Number(p.raised) || 0) * 100));
+const cents = Math.round((Number(TOTAL) || 0) * 100);
 
 const euro = (c, loc) => (c / 100).toLocaleString(loc, { style: "currency", currency: "EUR", minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }).replace(/\s/g, "");
 
@@ -142,26 +142,23 @@ $("bags").innerHTML = PRINT.map(([col, art], i) => `<svg viewBox="0 0 240 298">
 const cards = TEAM.map(p => {
   const d = document.createElement("div"); d.className = "p";
   const h = document.createElement("h2"); h.textContent = p.name;
-  const a = document.createElement("p"); a.className = "amt";
   const live = /^https:\/\//.test(p.link.trim());
   const b = document.createElement(live ? "a" : "span");
   b.className = live ? "btn" : "btn off";
   if (live) { b.href = p.link.trim(); b.target = "_blank"; b.rel = "noopener"; }
   const t = document.createElement("span"); b.append(t);
   if (live) b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.5 4H16v9.5" fill="none" stroke="currentColor" stroke-width="2.8"/></svg>');
-  d.append(h, a, b); $("give").append(d);
-  return { a, t, live };
+  d.append(h, b); $("give").append(d);
+  return { t, live };
 });
 
 languages(NL, lang => {
   const u = UI[lang];
-  const s = euro(cents.reduce((x, y) => x + y, 0), u.loc);
+  const s = euro(cents, u.loc);
   $("sum").textContent = s;
   /* longer totals get smaller figures so they never overflow */
   $("sum").style.setProperty("--fit", s.length > 7 ? "clamp(44px,7vw,84px)" : s.length > 4 ? "clamp(60px,9.5vw,116px)" : "clamp(76px,13vw,168px)");
   cards.forEach((c, i) => {
-    c.a.textContent = euro(cents[i], u.loc) + " ";
-    const m = document.createElement("small"); m.textContent = u.raised; c.a.append(m);
     c.t.textContent = c.live ? u.give(TEAM[i].name) : u.soon;
   });
   const [y, m, d] = UPDATED.split("-").map(Number);
