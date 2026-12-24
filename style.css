@@ -109,6 +109,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between
 .thx>div{padding-block:clamp(20px,4vw,64px) clamp(28px,5vw,80px)}
 .thx svg{display:block;width:100%;overflow:visible}
 [lang=ja]{white-space:nowrap}
+.big{background:var(--nori);color:var(--rice);padding-block:clamp(36px,5vw,64px)}
+.big h2{font-size:clamp(22px,2.6vw,30px)}
+.big b{display:block;font-weight:400;font-size:clamp(44px,9vw,104px);line-height:1.05;color:var(--ume);margin-top:10px}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px;list-style:none;margin:28px 0 0;padding:0}
 .names li{padding-block:14px;border-top:1px solid #14261f33}
 .names b{display:block;font-size:20px}
