@@ -112,6 +112,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between
 .thx svg{display:block;width:100%;overflow:visible}
 [lang=ja]{white-space:nowrap}
 .big{background:var(--nori);color:var(--rice);padding-block:clamp(36px,5vw,64px)}
+.big .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.big p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;padding-bottom:10px}
 .big h2{font-size:clamp(22px,2.6vw,30px)}
 .big b{display:block;font-weight:400;font-size:clamp(44px,9vw,104px);line-height:1.05;color:var(--ume);margin-top:10px}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px;list-style:none;margin:28px 0 0;padding:0}
@@ -124,7 +126,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between
   .menu{order:3;width:100%;margin:6px 0 0 -12px}
 }
 @media(max-width:720px){
-  .steps,.why,.stat,.thx{grid-template-columns:minmax(0,1fr)}
+  .steps,.why,.stat,.thx,.big .w{grid-template-columns:minmax(0,1fr)}
   .thx>div{padding-bottom:0}
   .read li{grid-template-columns:minmax(0,1fr)}
 }
